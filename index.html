@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Jay Football Agent Sierra Leone - Professional Player Representation
+    </title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      /* Header & Navigation */
+      header {
+        background: linear-gradient(135deg, #1a472a 0%, #2d5f3f 100%);
+        color: white;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo img {
+        height: 50px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: #90ee90;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a472a" width="1200" height="600"/><circle cx="600" cy="300" r="200" fill="%232d5f3f" opacity="0.3"/></svg>');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 8rem 2rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: #ff6b35;
+        color: white;
+        padding: 1rem 2.5rem;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: transform 0.3s, background 0.3s;
+        box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        background: #e85a28;
+        box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+      }
+
+      /* Main Content Sections */
+      section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        color: #1a472a;
+        text-align: center;
+      }
+
+      /* Services Grid */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .service-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-top: 4px solid #1a472a;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .service-card h3 {
+        color: #1a472a;
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      /* About Section */
+      .about {
+        background: #f4f4f4;
+        padding: 4rem 2rem;
+      }
+
+      .about-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text h2 {
+        text-align: left;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-text p {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      .about-image {
+        background: linear-gradient(135deg, #0d1a11 0%, #2d5f3f 100%);
+        height: 400px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        color: white;
+      }
+
+      .about-image img {
+        max-width: 80%;
+        max-height: 80%;
+        object-fit: contain;
+      }
+
+      /* Players Section */
+      .players-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .player-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .player-card:hover {
+        transform: scale(1.05);
+      }
+
+      .player-image {
+        background: linear-gradient(135deg, #2d5f3f 0%, #1a472a 100%);
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        color: white;
+      }
+
+      .player-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .player-info {
+        padding: 1.5rem;
+      }
+
+      .player-info h3 {
+        color: #1a472a;
+        margin-bottom: 0.5rem;
+      }
+
+      .player-info p {
+        color: #666;
+        font-size: 0.95rem;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: #1a472a;
+        color: white;
+        padding: 4rem 2rem;
+      }
+
+      .contact h2 {
+        color: white;
+      }
+
+      .contact-content {
+        max-width: 800px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .contact-icon {
+        font-size: 1.5rem;
+        margin-top: 0.2rem;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        padding: 1rem;
+        border: none;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+
+      .contact-form textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .submit-button {
+        background: #ff6b35;
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: background 0.3s;
+      }
+
+      .submit-button:hover {
+        background: #e85a28;
+      }
+
+      /* Footer */
+      footer {
+        background: #0d1f16;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .social-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #90ee90;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        nav ul {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+
+        .logo {
+          font-size: 1.2rem;
+        }
+
+        .logo img {
+          height: 40px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+      }
+
+      /* Animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      section {
+        animation: fadeIn 0.8s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="images/logo.png" alt="Jay Football Agent Logo" />
+          <span>Jay Football Agent SL</span>
+        </div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#players">Players</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1>Your Gateway to Professional Football</h1>
+      <p>
+        Representing Sierra Leone's finest football talent on the global stage.
+        Expert management, career development, and contract negotiation.
+      </p>
+      <a href="#contact" class="cta-button">Get Started Today</a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🤝</div>
+          <h3>Contract Negotiation</h3>
+          <p>
+            Expert representation in contract discussions with clubs worldwide.
+            We ensure fair terms and optimal compensation for our players.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <h3>Career Development</h3>
+          <p>
+            Strategic planning and guidance to help players reach their full
+            potential and achieve their professional goals.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌍</div>
+          <h3>International Transfers</h3>
+          <p>
+            Facilitating moves to top leagues around the world, handling all
+            legal and administrative requirements.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💼</div>
+          <h3>Brand Management</h3>
+          <p>
+            Building your personal brand through sponsorships, endorsements, and
+            media opportunities.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎓</div>
+          <h3>Legal Advisory</h3>
+          <p>
+            Comprehensive legal support for all aspects of your football career,
+            from contracts to image rights.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚽</div>
+          <h3>Trial Arrangements</h3>
+          <p>
+            Organizing trials with professional clubs to showcase talent and
+            secure opportunities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <div class="about">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>About Us</h2>
+          <p>
+            Jay Football Agent Sierra Leone is a premier sports management
+            agency dedicated to representing and developing football talent from
+            Sierra Leone and across West Africa.
+          </p>
+          <p>
+            With over 15 years of combined experience in professional football,
+            our team has successfully placed players in top leagues across
+            Europe, Africa, and Asia.
+          </p>
+          <p>
+            We provide comprehensive support throughout every stage of a
+            player's career, from youth development to professional contracts
+            and beyond.
+          </p>
+          <p>
+            Our commitment is to excellence, integrity, and the long-term
+            success of every player we represent.
+          </p>
+        </div>
+        <div class="about-image">
+          <img src="images/logo.png" alt="About Jay Football Agent" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Players Section -->
+    <section id="players">
+      <h2>Our Players</h2>
+      <div class="players-grid">
+        <div class="player-card">
+          <div class="player-image">
+            <img src="images/images4.jpeg" alt="Mohamed Kamara" />
+          </div>
+          <div class="player-info">
+            <h3>Mohamed Kamara</h3>
+            <p><strong>Position:</strong> Striker</p>
+            <p><strong>Club:</strong> FC Kallon</p>
+            <p>Top scorer in the Sierra Leone Premier League 2024</p>
+          </div>
+        </div>
+        <div class="player-card">
+          <div class="player-image">
+            <img src="images/imgaes 1.jpeg" alt="Abdul Sesay" />
+          </div>
+          <div class="player-info">
+            <h3>Abdul Sesay</h3>
+            <p><strong>Position:</strong> Midfielder</p>
+            <p><strong>Club:</strong> East End Lions</p>
+            <p>National team representative with exceptional vision</p>
+          </div>
+        </div>
+        <div class="player-card">
+          <div class="player-image">
+            <img src="images/images3.jpeg" alt="Ibrahim Conteh" />
+          </div>
+          <div class="player-info">
+            <h3>Ibrahim Conteh</h3>
+            <p><strong>Position:</strong> Defender</p>
+            <p><strong>Club:</strong> Mighty Blackpool</p>
+            <p>Solid defensive anchor with international experience</p>
+          </div>
+        </div>
+        <div class="player-card">
+          <div class="player-image">
+            <img src="images/img2.jpeg" alt="Alimamy Bangura" />
+          </div>
+          <div class="player-info">
+            <h3>Alimamy Bangura</h3>
+            <p><strong>Position:</strong> Goalkeeper</p>
+            <p><strong>Club:</strong> Bo Rangers</p>
+            <p>Reliable shot-stopper with excellent reflexes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <h2>Contact Us</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Address</strong><br />
+              15 Wilkinson Road<br />
+              Freetown, Sierra Leone
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>Email</strong><br />
+              info@footballagentsl.com<br />
+              sata.jay@footballagentsl.com
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <strong>Phone</strong><br />
+              +232 78 123 456<br />
+              +232 88 987 654
+            </div>
+          </div>
+        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <input type="tel" placeholder="Your Phone" />
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit" class="submit-button">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="social-links">
+        <a href="#" title="Facebook"></a>
+        <a href="#" title="Twitter"></a>
+        <a href="#" title="Instagram"></a>
+        <a href="#" title="LinkedIn"></a>
+      </div>
+      <p>&copy; 2025 Football Agent Sierra Leone. All rights reserved.</p>
+      <p>Prepared by: Isata Jalloh | DCIS4207 - Web Programming Techniques</p>
+    </footer>
+  </body>
+</html>
